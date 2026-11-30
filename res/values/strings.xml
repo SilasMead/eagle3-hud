@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="auto_adb_desc">开机后自动打开车机的 ADB 开关（走工程模式），HUD 需要这个通道注入导航路线</string>
+</resources>

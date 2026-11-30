@@ -1,0 +1,10 @@
+build/
+Eagle3.apk
+Eagle3.apk.idsig
+assets/roads.bin
+.tskey
+*.bak
+*.bak2
+*.bak3
+*.bak4
+.DS_Store
