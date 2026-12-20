@@ -1,6 +1,6 @@
-# 鹰眼地图 12.0.0 · 公开分享版
+# 鹰眼地图 12.1.0 · 公开分享版
 
-[下载安装包与源码](https://github.com/SilasMead/eagle3-hud/releases/tag/v12.0.0) · [路网目录](docs/CATALOG.md) · [架构和测试](docs/设计与验证.md) · [双应用恢复验收](https://github.com/SilasMead/FoxDesktop/blob/main/docs/安装与恢复验收.md)
+[下载安装包与源码](https://github.com/SilasMead/eagle3-hud/releases/tag/v12.1.0) · [路网目录](docs/CATALOG.md) · [架构和测试](docs/设计与验证.md) · [双应用恢复验收](https://github.com/SilasMead/FoxDesktop/blob/main/docs/安装与恢复验收.md)
 
 这是独立的横屏 Android 地图。目标设备为 Android 11 的极狐 S5，支持在普通应用窗口查看地区道路和 GPS 位置，兼容设备还可尝试元境地图小组件。应用使用独立包名 io.github.silasmead.eaglemap，可与旧 com.fox.eagle3 并存。两者的安装与数据目录相互独立。
 
@@ -14,11 +14,17 @@
 
 ## 从零安装
 
-1. 先保留原厂导航及车机默认桌面。停车后安装 EagleMap-12.0.0.apk，确认桌面出现“鹰眼地图 · 分享版”。不要求设备平台签名。
+1. 先保留原厂导航及车机默认桌面。停车后安装 EagleMap-12.1.0.apk，确认桌面出现“鹰眼地图 · 分享版”。不要求设备平台签名。
 2. 点“下载地图”，选择地区。首次下载需要联网，若已有同名有效文件则复用。校验通过后会从当地道路选一个示例位置，顶部有明确说明。
 3. 点“定位”并授予使用期间精确位置。没有卫星定位时不能把示例点当作当前位置。车库可能收不到定位。回到前台如显示已暂停，再点定位。
 4. “离线路网”可选择手动导入或已下载的包。“元境地图”与离线路网分开运行，缺少服务时返回离线选项。如果元境出现黑屏、原车地图异常或显示不符，退出分享版并使用原车导航。
 5. 点“退出”关闭。卸载前保留路网副本。分享版未在实车和模拟器上完成功能验收，不能替代原车导航、仪表和告警。
+
+## 12.1.0 离线装机
+
+发布的 APK 内置重庆路网，首次打开自动校验并显示示例位置。点“导入文件”选择其他地区的 roads-地区.bin，再选择对应地区。程序会检查长度和 SHA-256，失败会保留已有有效包。下次启动自动打开上次成功载入的地区。没有文件选择器的设备可按下文手动复制。随包路网 © OpenStreetMap contributors，遵循 [ODbL 1.0](https://www.openstreetmap.org/copyright)。
+
+复现带路网的构建，在 share 目录执行 `MAP_DIR=/path/to/maps ./build.sh`，该目录须包含目录清单中的 roads-chongqing.bin。省略 MAP_DIR 时生成轻量版。构建输出未签名。
 
 ## 离线导入
 
@@ -39,4 +45,4 @@ adb -s SERIAL push roads-hubei.bin /sdcard/Android/data/io.github.silasmead.eagl
 ./tests/verify.sh /absolute/path/to/map-directory
 ~~~
 
-构建输出为 out/EagleMap-12.0.0-unsigned.apk，开发者请用自己的证书签名。测试目录需包含全部 33 个已下载文件。仅需安装时请使用发布页已签名 APK。地图数据 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)，使用 ODbL 1.0。代码使用 MIT，地图按各自许可分发。
+构建输出为 out/EagleMap-12.1.0-unsigned.apk，开发者请用自己的证书签名。测试目录需包含全部 33 个已下载文件。仅需安装时请使用发布页已签名 APK。地图数据 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)，使用 ODbL 1.0。代码使用 MIT，地图按各自许可分发。

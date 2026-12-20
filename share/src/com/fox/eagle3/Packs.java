@@ -24,12 +24,19 @@ final class Packs {
         File dest=new File(dir,name(row));
         if(valid(dest,row))return dest;
         if(!online)throw new IOException("本地包缺失或校验失败，请下载或重新导入");
-        File tmp=File.createTempFile("roads", ".part",dir);
         HttpURLConnection c=(HttpURLConnection)new URL(ROOT+name(row)).openConnection();
         c.setConnectTimeout(15000); c.setReadTimeout(30000);
         try{
             if(c.getResponseCode()!=200)throw new IOException("下载失败 "+c.getResponseCode());
-            try(InputStream in=c.getInputStream();OutputStream out=new FileOutputStream(tmp)){
+            try(InputStream in=c.getInputStream()){return save(dir,row,in);}
+        }finally{c.disconnect();}
+    }
+    static File save(File dir,String[] row,InputStream in)throws Exception{
+        if(dir==null||in==null)throw new IOException("无法读取或保存文件");
+        File dest=new File(dir,name(row));
+        File tmp=File.createTempFile("roads",".part",dir);
+        try{
+            try(OutputStream out=new FileOutputStream(tmp)){
                 byte[] b=new byte[65536];long total=0,limit=Long.parseLong(row[3]);
                 for(int n;(n=in.read(b))!=-1;){
                     if(Thread.currentThread().isInterrupted()||(total+=n)>limit)throw new IOException("下载中断或长度异常");
@@ -38,6 +45,6 @@ final class Packs {
             }
             if(!valid(tmp,row)||!tmp.renameTo(dest))throw new IOException("地图包校验或保存失败");
             return dest;
-        }finally{c.disconnect();tmp.delete();}
+        }finally{tmp.delete();}
     }
 }

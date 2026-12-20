@@ -1,6 +1,6 @@
 # 鹰眼地图 · Eagle3
 
-**[下载 12.0.0 社区签名版](https://github.com/SilasMead/eagle3-hud/releases/tag/v12.0.0)** · [安装与地图导入](share/README.md) · [设计文档](share/docs/设计与验证.md) · [地图包](https://github.com/SilasMead/eagle3-maps) · [狐桌面](https://github.com/SilasMead/FoxDesktop)
+**[下载 12.1.0 社区签名版](https://github.com/SilasMead/eagle3-hud/releases/tag/v12.1.0)** · [安装与地图导入](share/README.md) · [设计文档](share/docs/设计与验证.md) · [地图包](https://github.com/SilasMead/eagle3-maps) · [狐桌面](https://github.com/SilasMead/FoxDesktop)
 
 新用户请从 **share/** 开始。分享版在应用窗口中显示地区离线路网、GPS 位置和兼容元境小组件。无需平台签名，不覆盖 HUD。使用独立包名，可与旧版并存。旧版副屏、高德进程路线获取和自动开启调试功能不在当前 APK 内。
 

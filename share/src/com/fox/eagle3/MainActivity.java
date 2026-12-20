@@ -1,6 +1,7 @@
 package com.fox.eagle3;
 
 import android.app.*;
+import android.content.Intent;
 import android.os.*;
 import android.view.*;
 import android.widget.*;
@@ -19,7 +20,7 @@ public final class MainActivity extends Activity implements LocationListener {
     private NativeMapView nativeMap;
     private RoadNet roads;
     private LocationManager gps;
-    private boolean resumed,busy;
+    private boolean resumed,busy,bundled;
     private String area="";
     private final Handler ui=new Handler(Looper.getMainLooper());
     private final Runnable stale=()->{
@@ -38,13 +39,31 @@ public final class MainActivity extends Activity implements LocationListener {
         page.addView(status,-1,dp(42));
         canvas=new FrameLayout(this);page.addView(canvas,new LinearLayout.LayoutParams(-1,0,1));
         LinearLayout row=new LinearLayout(this);
-        action(row,"离线路网",()->choose(false));action(row,"下载地图",()->choose(true));
+        action(row,"离线路网",()->choose(false));action(row,"导入文件",this::pick);action(row,"下载地图",()->choose(true));
         action(row,"元境地图",this::nativeMode);action(row,"定位",this::locate);
         action(row,"退出",this::finish);page.addView(row,-1,dp(58));setContentView(page);
         status.setText("鹰眼地图   /   选择地图来源");
         TextView help=new TextView(this);help.setTextSize(20);help.setGravity(Gravity.CENTER);
         help.setText("本地路网    ·    导入或下载地区包，再点定位\n元境地图    ·    需要兼容的车机地图服务\n\n© OpenStreetMap contributors   ·   ODbL 1.0");
         canvas.addView(help);
+        try{bundled=Arrays.asList(getAssets().list("")).contains("roads-chongqing.bin");}catch(IOException ignored){}
+        String last=getPreferences(MODE_PRIVATE).getString("region",bundled?"chongqing":"");
+        for(String[] r:Catalog.PACKS)if(r[1].equals(last)){load(r,false);break;}
+    }
+    private void pick(){
+        if(busy)return;
+        try{startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*"),71);}
+        catch(RuntimeException e){status.setText("无系统文件选择器，请使用下载地图或电脑导入");}
+    }
+    @Override protected void onActivityResult(int code,int result,Intent data){
+        super.onActivityResult(code,result,data);
+        if(code!=71||result!=RESULT_OK||data==null||data.getData()==null||busy)return;
+        android.net.Uri uri=data.getData();
+        if(!"content".equals(uri.getScheme())){status.setText("请使用系统文件选择器");return;}
+        String[] names=new String[Catalog.PACKS.length];
+        for(int i=0;i<names.length;i++)names[i]=Catalog.PACKS[i][0]+"  "+Packs.name(Catalog.PACKS[i]);
+        new AlertDialog.Builder(this).setTitle("选择文件对应地区，校验通过才保存")
+            .setItems(names,(dialog,i)->load(Catalog.PACKS[i],false,uri)).show();
     }
     private void choose(boolean online){
         if(busy)return;
@@ -55,15 +74,25 @@ public final class MainActivity extends Activity implements LocationListener {
         new AlertDialog.Builder(this).setTitle(online?"从 GitHub 下载并校验":"打开本地路网")
             .setItems(items,(dialog,i)->load(Catalog.PACKS[i],online)).show();
     }
-    private void load(String[] row,boolean online){
+    private void load(String[] row,boolean online){load(row,online,null);}
+    private void load(String[] row,boolean online,android.net.Uri uri){
+        if(busy)return;
         clear();busy=true;status.setText(row[0]+" · "+(online?"正在校验或下载路网":"正在校验本地文件"));
         worker.execute(()->{
             try{
-                File f=Packs.obtain(getExternalFilesDir(null),row,online);
+                File dir=getExternalFilesDir(null);
+                if(dir==null)dir=getFilesDir();
+                File f;
+                if(uri!=null){
+                    try(InputStream in=getContentResolver().openInputStream(uri)){f=Packs.save(dir,row,in);}
+                }else if(bundled&&"chongqing".equals(row[1])&&!Packs.valid(new File(dir,Packs.name(row)),row)){
+                    try(InputStream in=getAssets().open(Packs.name(row))){f=Packs.save(dir,row,in);}
+                }else f=Packs.obtain(dir,row,online);
                 RoadNet net=new RoadNet();
                 if(!net.load(f)||net.roads.isEmpty())throw new IOException("解析失败或内存不足");
                 runOnUiThread(()->{
                     if(isDestroyed()||isFinishing())return;
+                    getPreferences(MODE_PRIVATE).edit().putString("region",row[1]).apply();
                     busy=false;roads=net;area=row[0];
                     map=new HudView(this);canvas.addView(map);
                     RoadNet.Road r=net.roads.get(net.roads.size()/2);
