@@ -8,3 +8,9 @@ assets/roads.bin
 *.bak3
 *.bak4
 .DS_Store
+
+share/out/
+*.jks
+*.keystore
+*.pk8
+*.idsig

@@ -1,11 +1,12 @@
-# Eagle3 HUD
+# 鹰眼地图 · Eagle3
 
-在北极狐（ArcFox）华阳 Adayo 车机的**副屏（1000×400）**上叠一层极简导航：
-黑底 + 白色路网 + 绿色路线 + 车头朝上的转向箭头。不修改系统分区，只做显示层。
+**[下载 12.0.0 社区签名版](https://github.com/SilasMead/eagle3-hud/releases/tag/v12.0.0)** · [安装与地图导入](share/README.md) · [设计文档](share/docs/设计与验证.md) · [地图包](https://github.com/SilasMead/eagle3-maps) · [狐桌面](https://github.com/SilasMead/FoxDesktop)
 
-> 仅供个人学习与自用，不保证适配其它车型。
+新用户请从 **share/** 开始。分享版在应用窗口中显示地区离线路网、GPS 位置和兼容元境小组件。无需平台签名，不覆盖 HUD。使用独立包名，可与旧版并存。旧版副屏、高德进程路线获取和自动开启调试功能不在当前 APK 内。
 
----
+构建分享版请进入 share 运行 ./build.sh。根目录 src、build.sh 和 install.sh 为历史研究版本，安装条件与新版不同，请勿混用。
+
+## 历史设计记录
 
 ## 它做什么
 
@@ -26,72 +27,5 @@
 代码里两条链路都在，靠界面上/配置里切换。**开源版不包含** `fi64`（frida）和高德 native 钩子脚本，
 所以高德模式需要你自己准备对应的注入组件；元境模式不依赖这些。
 
-## 目录结构
 
-```
-src/com/fox/eagle3/
-  HudService.java        核心服务：屏幕、路线、GPS、广播、注入
-  HudView.java           HUD 绘制：路网、绿线、车标
-  TurnArrowView.java     副屏上方的转向箭帽动画
-  NativeMapView.java     元境原生画面直通（SurfaceTexture + GL）
-  KoteiWidgetClient.java 元境 Binder 客户端
-  RoadNet.java           离线路网加载 / 最近道路 / 算路
-  LocalAdb.java          本机 adb 通道（拿 root shell 用）
-  BootReceiver.java      开机自启 + ADB 开关自愈
-  ControlPanel.java      主屏控制台（悬浮球 / 调参滑块）
-  MapPack.java           按省份下载离线地图包
-  Provinces.java         省份拼音表
-  Gcj.java               GCJ-02 / WGS-84 坐标转换
-  GlArrow.java           箭帽 OpenGL 预渲染
-```
-
-## 构建
-
-需要 JDK 11+、Android SDK Platform 30、Build-Tools 30.0.3。
-
-```bash
-export ANDROID_SDK=/path/to/android-sdk
-bash build.sh
-```
-
-输出 `Eagle3.apk`。签名优先用 AOSP testkey（`EAGLE3_KEYDIR`），没有就用 debug keystore，谁 clone 都能编。
-
-## 安装
-
-```bash
-# USB 连接
-bash install.sh
-
-# 无线（先连车机热点）
-bash install.sh 192.168.1.23
-```
-
-安装脚本会装包、循环授权定位、启动并自检。注意 `install -r` 会清掉运行时权限，脚本里已处理。
-
-## 离线路网
-
-`roads.bin` 不随仓库分发（每省几十 MB）。App 会按顺序找：
-
-1. `assets/roads.bin`（打包进 APK，可选）
-2. `/sdcard/Android/data/com.fox.eagle3/files/roads.bin`
-
-格式是自己定义的二进制（节点 + 边 + 道路等级），由 OSM 数据提取生成。
-没有路网也能跑——只是副屏上没有白色道路，绿线仍然正常。
-
-## 已知限制
-
-- 只在 **HS7008A / Android 11 / 副屏 1000×400** 上验证过
-- 元境模式需要车机自带 `com.baic.icc.bmap`
-- 高德模式需要本机 adb 与注入组件（未包含）
-- 车机重启后 `adb_enabled` 可能被复位；`BootReceiver` 会尝试写回，但需要一次
-  `pm grant com.fox.eagle3 android.permission.WRITE_SECURE_SETTINGS`
-- 副屏截屏（screencap / screenrecord）在这台车机上抓不到，调试只能看日志
-
-## 免责声明
-
-本项目只做**显示层**，不参与车辆控制，不修改 `/system`。
-在车机上做任何调试都有风险，请自行评估。作者不对任何车机损坏、保修失效负责。
-
-## License
-
-MIT
+历史功能描述仅对应旧项目。完整版本历史可查阅 Git 提交。

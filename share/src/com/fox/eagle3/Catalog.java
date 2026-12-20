@@ -1,0 +1,38 @@
+package com.fox.eagle3;
+final class Catalog {
+    static final String[][] PACKS={
+        {"安徽", "anhui", "ca17cda54b6283fb52871d77b98cdcaed27f5a6e434ee7c95dd1ac3f57e16bfe", "20761491"},
+        {"北京", "beijing", "6190244dc0a54b7676b12aa78332e4a503b0e3c40aad2ffaad3b26ec14083344", "13765707"},
+        {"重庆", "chongqing", "e0e06651b83001b644f87fd29b179f370fef2aaa56ad4d94c3a921fa34b2a520", "21703516"},
+        {"福建", "fujian", "cf865b8dcf4defe336e7c221d87a1052aea24761841eae69f365be490bc07434", "26951759"},
+        {"甘肃", "gansu", "7b3aaad9349ba9e217114dbf848d8eaa933735500ed3cd4e3c16d3664a245bbc", "37141402"},
+        {"广东", "guangdong", "20189698a252c99e626054fa08d64da57a59cca220e7b70ba4fb916370710fa9", "71216939"},
+        {"广西", "guangxi", "87da16bba867862421e88da780f2cc651cd5aa2108865f351f8556fa9da92cb1", "35230660"},
+        {"贵州", "guizhou", "7a1606a18e64296ffb3922155f4b546c4059dc42298f250f4cb1013a13ac5826", "26550435"},
+        {"海南", "hainan", "23e5d45a948998e15ac034266e6d0e5d713a273fc097bc5a041460361822b014", "5523796"},
+        {"河北", "hebei", "5448d99e75f364ca93dd23ad12fc0ac3157423715f954406dfd0676f9345b53e", "57407503"},
+        {"黑龙江", "heilongjiang", "dea60f581ddb5bea151c1f5477f62507d6692a17f3d2cbb0bf2d6d96940dfb4b", "13327438"},
+        {"河南", "henan", "de688fa637e129ed84b0ef2c204ee941b00350ee930b3126af33655127c45aa9", "32780038"},
+        {"香港", "hongkong", "9aae5acdf14b252b26744cb17dbbb99e4c3082888c88bcbbee6f7aa2ca46a200", "5078188"},
+        {"湖北", "hubei", "2e70320904aa9019a82f46ffd55886291bd485da05a0d389c12645f83fa325df", "33216029"},
+        {"湖南", "hunan", "e2527d4b221cf2804ba0227aaae5ec6d097bf690d99aeb2d8a62699d48ef3858", "32714011"},
+        {"江苏", "jiangsu", "9612172845b3a620596705d76dcb8984a21d08c2e1c10ef281cdb20e5bd53195", "33784581"},
+        {"江西", "jiangxi", "bec321fe6e822f2d3f3f78e0e99a8c47f98a4e7059c318395748f0d651baec28", "23189132"},
+        {"吉林", "jilin", "ee8d9c36b4c800db29fe46b60f3ae66de911961075dcbec7c24b4000a198a484", "14681777"},
+        {"辽宁", "liaoning", "b22445573b4aba244c200e1a5cb0e5c835ff5f5d24574078a1a354fd3b27e6ba", "14123441"},
+        {"澳门", "macau", "8c8f152194a2d46b8b78ccadf88cc1579618b0d8dd9a15439ad776ce13573630", "574166"},
+        {"内蒙古", "neimenggu", "979d182cdbc72e55fc36d4f498ee7c05360afb58e8bb4831dad0a475d353417a", "20309628"},
+        {"宁夏", "ningxia", "422730c2fa0919fb077dc02ca9aa784b8e6f6dbc610d2ac3f2a45f89d1163ae2", "4599544"},
+        {"青海", "qinghai", "b5e8c9b179e6a0a7f497cd0070ae8144576bb7eaebf953b181164cec43474e7f", "9355805"},
+        {"陕西", "shaanxi", "2456206591c3a27feb46e5a1d243c5bbe97f2ae80046ef7ad629e18e8a97357a", "26707869"},
+        {"山东", "shandong", "18ff21cb3f513aa7b5240e2e4a223d23861ead1c9c3bbec37145bf2c5312ced6", "40103986"},
+        {"上海", "shanghai", "da49c74494b80b5c48029cc75639423b307964cf6dbd4acc5c938c0034a4ecec", "9449823"},
+        {"山西", "shanxi", "9745646b75d6e1ef912175daaa5b37594d885c23e9929b4043d9318468eb2ebb", "20560648"},
+        {"四川", "sichuan", "33ab7bc4cf70c21c407660d890bbc065d1b49d76c748dee63afd64307c8808a9", "77338223"},
+        {"天津", "tianjin", "1d103e8746d4d30477dad9fae4792adc60cc2d9a9ce72ecfe63fecb6bb3b2ad8", "7732913"},
+        {"新疆", "xinjiang", "9974a4a93a4b795c005ef3e14c6e16f8cd78d4bd7f05f899f37da437066e815a", "15423224"},
+        {"西藏", "xizang", "fb9d93a72df7ae6fde85d55f1a1999ccd42fb3c4ea1764064ea8d1e21dc8404c", "16365498"},
+        {"云南", "yunnan", "4357106f5ed5ce1e5908889c5626bd220843fe64c8742538e7bd1363e2cca042", "67569453"},
+        {"浙江", "zhejiang", "d1a1ef71174a9c6e4c8de5db511b2b6a1f29b1a44dd86e289ec0064429f87de2", "41122182"}
+    };
+}
